@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="USA Health & Safety — occupational medicine, DOT physicals, drug testing, and respirator fit testing in Olive Branch, MS. Serving Memphis." />
+  <title>USA Health &amp; Safety | Occupational Medicine &amp; DOT Physicals | Olive Branch, MS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #132238;
+      --blue-accent: #1e4a7a;
+      --red: #b91c1c;
+      --red-hover: #991b1b;
+      --cream: #f8f6f2;
+      --white: #ffffff;
+      --muted: rgba(248, 246, 242, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 24px 48px rgba(10, 22, 40, 0.35);
+      --radius: 14px;
+      --radius-lg: 22px;
+      --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--navy);
+      background: var(--cream);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--red);
+      color: var(--white);
+      padding: 0.75rem 1rem;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+
+    /* Top bar */
+    .top-bar {
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy-mid) 50%, #152a45 100%);
+      color: var(--muted);
+      font-size: 0.875rem;
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .top-bar a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .top-bar a:hover { text-decoration: underline; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 246, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(10, 22, 40, 0.08);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .logo span {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-top: 0.2rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    nav a:hover { color: var(--red); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-call {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(185, 28, 28, 0.35);
+    }
+    .btn-call:hover {
+      background: var(--red-hover);
+      box-shadow: 0 6px 28px rgba(185, 28, 28, 0.45);
+    }
+    .btn-schedule {
+      background: var(--navy);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .btn-schedule:hover {
+      background: var(--blue-accent);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+    }
+    .btn-outline:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+      color: var(--cream);
+      padding: clamp(3rem, 8vw, 5.5rem) 1.5rem 4.5rem;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 100% 0%, rgba(185, 28, 28, 0.18) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 0% 100%, rgba(30, 74, 122, 0.45) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom right, var(--navy) 49.5%, var(--cream) 50%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(248, 246, 242, 0.85);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5.5vw, 3.75rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0 0 1rem;
+      max-width: 14ch;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: #e8e4dc;
+    }
+    .hero-lead {
+      font-size: 1.2rem;
+      color: var(--muted);
+      max-width: 36rem;
+      margin: 0 0 2rem;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* Intro strip */
+    .intro {
+      max-width: 720px;
+      margin: -2rem auto 0;
+      position: relative;
+      z-index: 2;
+      background: var(--white);
+      padding: 2rem 2rem 2.25rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(10, 22, 40, 0.06);
+    }
+    .intro p { margin: 0 0 1rem; }
+    .intro p:last-child { margin-bottom: 0; }
+
+    /* Sections */
+    section {
+      padding: 4rem 1.5rem;
+    }
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 400;
+      margin: 0 0 1.25rem;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .band-dark {
+      background: linear-gradient(165deg, var(--navy-mid) 0%, var(--navy) 100%);
+      color: var(--cream);
+    }
+    .band-dark h2 { color: var(--white); }
+    .band-dark .section-label { color: #f87171; }
+
+    /* Services grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.75rem 1.5rem;
+      border: 1px solid rgba(10, 22, 40, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(30, 74, 122, 0.25);
+      box-shadow: 0 16px 40px rgba(10, 22, 40, 0.08);
+    }
+    .band-dark .service-card {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border);
+      color: var(--cream);
+    }
+    .band-dark .service-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      margin: 0 0 0.75rem;
+      color: var(--navy);
+    }
+    .band-dark .service-card h3 { color: var(--white); }
+    .service-card p.intro-line {
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+      color: #3d4f66;
+    }
+    .band-dark .service-card p.intro-line { color: var(--muted); }
+    .service-card ul {
+      margin: 0 0 1.5rem;
+      padding-left: 1.15rem;
+      flex-grow: 1;
+    }
+    .service-card li {
+      margin-bottom: 0.45rem;
+      font-size: 0.92rem;
+    }
+    .service-card .btn-schedule {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+    .service-card .works-with {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-accent);
+      margin: 0.5rem 0 0.35rem;
+    }
+    .band-dark .service-card .works-with { color: #93c5fd; }
+
+    /* Location */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      margin-top: 2rem;
+    }
+    @media (max-width: 768px) {
+      .location-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: stretch; text-align: center; }
+      nav { justify-content: center; }
+      .nav-links { width: 100%; justify-content: center; }
+    }
+    .address-block {
+      background: var(--white);
+      color: #0a0a0a;
+      padding: 1.75rem;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--red);
+      box-shadow: 0 8px 24px rgba(10, 22, 40, 0.06);
+    }
+    .address-block strong {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue-accent);
+      margin-bottom: 0.5rem;
+    }
+    .address-block p {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: #0a0a0a;
+    }
+    .address-block a {
+      color: #0a0a0a;
+      font-weight: 700;
+    }
+    .address-block a:hover {
+      color: var(--red);
+    }
+    .map-embed {
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 260px;
+      border: 1px solid rgba(10, 22, 40, 0.1);
+    }
+    .map-embed iframe {
+      width: 100%;
+      height: 260px;
+      border: 0;
+    }
+
+    /* Why list */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem 1.1rem;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .why-item::before {
+      content: "";
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      margin-top: 0.45rem;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.35);
+    }
+    .why-item p { margin: 0; font-size: 0.95rem; }
+
+    /* CTA footer band */
+    .cta-band {
+      text-align: center;
+      padding: 4rem 1.5rem;
+      background:
+        linear-gradient(135deg, #1a3050 0%, var(--navy) 40%, #0d1a2e 100%);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-band::before {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      top: -200px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(185, 28, 28, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-band .section-inner { position: relative; z-index: 1; }
+    .cta-band h2 {
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+    .cta-band p {
+      max-width: 520px;
+      margin: 0 auto 1.75rem;
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--cream);
+      color: #0a0a0a;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(10, 22, 40, 0.1);
+    }
+    footer a {
+      color: #0a0a0a;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    footer a:hover {
+      color: var(--red);
+    }
+
+    .mid-cta {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: linear-gradient(180deg, rgba(185, 28, 28, 0.06) 0%, transparent 100%);
+    }
+    .mid-cta p {
+      margin: 0 0 1rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .strip-phones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="top-bar">
+    <span>Olive Branch, MS · Occupational Medicine &amp; DOT Physicals</span>
+    <a href="tel:+16628906000" style="font-weight: 700;">Call now · (662) 890-6000</a>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        USA Health &amp; Safety
+        <span>Occupational Health</span>
+      </div>
+      <nav aria-label="Primary">
+        <span class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#location">Location</a>
+          <a href="#why">Why Us</a>
+        </span>
+        <a class="btn btn-call" href="tel:+16628906000">Call Now · (662) 890-6000</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <p class="hero-badge">Olive Branch · Memphis Metro</p>
+        <h1 id="hero-heading">Fast. Professional. <em>Driver-friendly</em> occupational health.</h1>
+        <p class="hero-lead">Occupational medicine and DOT physicals in Olive Branch, MS — same-day options, minimal wait times, and a team that respects your schedule.</p>
+        <div class="hero-cta">
+          <a class="btn btn-call" href="tel:+16628906000">Call Now · (662) 890-6000</a>
+          <a class="btn btn-outline" href="tel:+16628906000" style="border-color: rgba(248,246,242,0.55); color: #f8f6f2;">Schedule Now</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-inner" style="padding: 0 1.5rem;">
+      <div class="intro">
+        <p><strong>At USA Health &amp; Safety</strong>, we provide reliable occupational medicine services for drivers, employees, owner-operators, and local businesses throughout Olive Branch and Memphis.</p>
+        <p>Whether you need a same-day DOT physical, pre-employment exam, drug testing, or respirator fit testing, our experienced medical team is here to help you get in and out quickly.</p>
+        <div class="strip-phones">
+          <a class="btn btn-call" href="tel:+16628906000">Call Now · (662) 890-6000</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="services" class="band-dark" aria-labelledby="services-heading">
+      <div class="section-inner">
+        <p class="section-label">What we offer</p>
+        <h2 id="services-heading">Services built for drivers, employers, and busy teams</h2>
+        <div class="services-grid">
+          <article class="service-card">
+            <h3>Same-Day DOT Physicals</h3>
+            <p class="intro-line">Need your CDL medical card fast? We offer same-day DOT physicals with efficient exams and minimal wait times.</p>
+            <p class="works-with">Our DOT exams are</p>
+            <ul>
+              <li>Fast and affordable</li>
+              <li>FMCSA-compliant</li>
+              <li>Driver-friendly</li>
+              <li>Available for new certifications and renewals</li>
+            </ul>
+            <p class="works-with">We work with</p>
+            <ul>
+              <li>CDL drivers &amp; trucking companies</li>
+              <li>Owner-operators &amp; delivery drivers</li>
+              <li>Fleet employers</li>
+            </ul>
+            <a class="btn btn-schedule" href="tel:+16628906000">Schedule Now</a>
+          </article>
+
+          <article class="service-card">
+            <h3>Employment Physicals</h3>
+            <p class="intro-line">Professional employment and occupational physicals to help employers maintain a safe and compliant workforce.</p>
+            <p class="works-with">Services include</p>
+            <ul>
+              <li>Pre-employment physicals</li>
+              <li>Return-to-work evaluations</li>
+              <li>Annual employee exams</li>
+              <li>Fit-for-duty testing</li>
+              <li>OSHA-related medical evaluations</li>
+            </ul>
+            <a class="btn btn-schedule" href="tel:+16628906000">Schedule Now</a>
+          </article>
+
+          <article class="service-card">
+            <h3>Drug &amp; Alcohol Testing</h3>
+            <p class="intro-line">Fast, confidential workplace drug and alcohol testing for employers and employees.</p>
+            <p class="works-with">Testing services include</p>
+            <ul>
+              <li>DOT &amp; non-DOT drug testing</li>
+              <li>Urine drug screens</li>
+              <li>Breath alcohol testing</li>
+              <li>Random testing programs</li>
+              <li>Post-accident testing</li>
+            </ul>
+            <a class="btn btn-schedule" href="tel:+16628906000">Schedule Now</a>
+          </article>
+
+          <article class="service-card">
+            <h3>Respirator Fit Testing</h3>
+            <p class="intro-line">Protect your workforce and maintain OSHA compliance with professional respirator fit testing.</p>
+            <p class="works-with">We provide</p>
+            <ul>
+              <li>Respirator medical evaluations</li>
+              <li>N95 fit testing</li>
+              <li>OSHA respirator clearance exams</li>
+              <li>Workplace respiratory protection compliance support</li>
+            </ul>
+            <a class="btn btn-schedule" href="tel:+16628906000">Schedule Now</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="mid-cta">
+      <p>Questions about DOT rules, employer panels, or same-day availability?</p>
+      <a class="btn btn-call" href="tel:+16628906000">Call Now · (662) 890-6000</a>
+    </div>
+
+    <section id="location" class="band-dark" aria-labelledby="location-heading">
+      <div class="section-inner">
+        <p class="section-label">Serving Olive Branch, MS &amp; Memphis, TN</p>
+        <h2 id="location-heading">Conveniently located in Olive Branch</h2>
+        <p style="max-width: 42rem; color: var(--muted); margin: 0 0 0.5rem;">We proudly serve patients and employers throughout North Mississippi and the Memphis metro area.</p>
+        <div class="location-grid">
+          <div>
+            <div class="address-block" id="contact">
+              <strong>Office address</strong>
+              <p>6888 Goodman Road<br />Suite 113<br />Olive Branch, MS 38654</p>
+              <p style="margin-top: 1rem;"><strong>Contact</strong><br />Phone: <a href="tel:+16628906000">(662) 890-6000</a></p>
+            </div>
+            <p style="margin-top: 1.25rem;">
+              <a class="btn btn-call" href="tel:+16628906000">Call Now · (662) 890-6000</a>
+            </p>
+          </div>
+          <div class="map-embed" aria-label="Map: 6888 Goodman Road Suite 113 Olive Branch MS">
+            <iframe
+              title="USA Health &amp; Safety location"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=6888+Goodman+Rd+Suite+113+Olive+Branch+MS+38654&output=embed"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" style="background: var(--cream);" aria-labelledby="why-heading">
+      <div class="section-inner">
+        <p class="section-label">Why choose us</p>
+        <h2 id="why-heading">Why choose USA Health &amp; Safety?</h2>
+        <div class="why-grid">
+          <div class="why-item"><p>Same-day appointments available</p></div>
+          <div class="why-item"><p>Fast turnaround times</p></div>
+          <div class="why-item"><p>Experienced occupational health providers</p></div>
+          <div class="why-item"><p>Employer-friendly service</p></div>
+          <div class="why-item"><p>Convenient Olive Branch location</p></div>
+          <div class="why-item"><p>Serving Memphis and surrounding areas</p></div>
+        </div>
+        <div style="margin-top: 2rem; text-align: center;">
+          <a class="btn btn-call" href="tel:+16628906000">Call Now · (662) 890-6000</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <div class="section-inner">
+        <p class="section-label" style="color: #fca5a5;">Schedule your visit</p>
+        <h2 id="cta-heading">Schedule your visit today</h2>
+        <p>Whether you need a DOT physical, workplace testing, or occupational health services, USA Health &amp; Safety is ready to help.</p>
+        <p style="font-weight: 600; color: var(--white); margin-bottom: 1rem;">Call today:</p>
+        <a class="btn btn-call" href="tel:+16628906000" style="font-size: 1rem; padding: 1rem 1.75rem;">Call Now · (662) 890-6000</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="y"></span> USA Health &amp; Safety · Occupational Medicine · Olive Branch, MS</p>
+    <p><a href="tel:+16628906000">(662) 890-6000</a> · <a href="#contact">6888 Goodman Road, Suite 113</a></p>
+  </footer>
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
